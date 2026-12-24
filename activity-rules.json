@@ -1,0 +1,2104 @@
+{
+  "rules": {
+    "CommonActivityConfig.json::CommonActivityConf": {
+      "activity": {
+        "end": {
+          "paths": [
+            "EndTimeStr"
+          ]
+        },
+        "name": {
+          "paths": [
+            "ActivityName",
+            "ActivityTitle"
+          ]
+        },
+        "start": {
+          "paths": [
+            "StartTimeStr"
+          ]
+        }
+      },
+      "branches": [
+        {
+          "explanation": "活动记录包含活动名与起止时间，本期无任务列表与商品列表，规则通过活动名匹配官方规则原文。",
+          "items": [],
+          "rules": {
+            "id_paths": [],
+            "match": {
+              "fields": [
+                "Remarks",
+                "Desc"
+              ],
+              "id_path": "ID",
+              "name_paths": [
+                "Title",
+                "Remarks"
+              ],
+              "table": "GameRuleConfig.RuleConf"
+            }
+          },
+          "tasks": [],
+          "when": [
+            {
+              "op": "exists",
+              "path": "ActivityName"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "ActivityName",
+          "purpose": "活动名"
+        },
+        {
+          "path": "ActivityTitle",
+          "purpose": "活动标题"
+        },
+        {
+          "path": "StartTimeStr",
+          "purpose": "活动开始时间"
+        },
+        {
+          "path": "EndTimeStr",
+          "purpose": "活动结束时间"
+        },
+        {
+          "path": "ExchangeEndTimeStr",
+          "purpose": "兑换结束时间"
+        },
+        {
+          "path": "CurrencyItemID[0]",
+          "purpose": "活动货币道具引用"
+        },
+        {
+          "path": "ScoreItemID",
+          "purpose": "积分道具引用"
+        },
+        {
+          "path": "HighRewardItemID",
+          "purpose": "高级奖励道具引用"
+        },
+        {
+          "path": "BeyondExchangeReward.ItemID",
+          "purpose": "超额兑换奖励道具引用"
+        }
+      ],
+      "schema_version": 1,
+      "source_file": "CommonActivityConfig.json",
+      "table": "CommonActivityConf"
+    },
+    "DrawLotsConfig.json::DrawLotsActivityConf": {
+      "activity": {
+        "end": {
+          "paths": [
+            "EndTimeStr"
+          ]
+        },
+        "name": {
+          "paths": [
+            "Title1"
+          ]
+        },
+        "start": {
+          "paths": [
+            "StartTimeStr"
+          ]
+        }
+      },
+      "branches": [
+        {
+          "explanation": "适用于以标量 TaskID 引用单个任务、且没有商品列表的抽签活动记录",
+          "tasks": [
+            {
+              "condition_fields": [
+                "TaskName",
+                "TaskDesc"
+              ],
+              "reward_fields": [
+                "TaskReward",
+                "TaskChooseReward"
+              ],
+              "task_id_paths": [
+                "TaskID"
+              ]
+            }
+          ],
+          "when": [
+            {
+              "op": "exists",
+              "path": "TaskID"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Title1",
+          "purpose": "活动展示名"
+        },
+        {
+          "path": "StartTimeStr",
+          "purpose": "活动开始时间"
+        },
+        {
+          "path": "EndTimeStr",
+          "purpose": "活动结束时间"
+        },
+        {
+          "path": "TaskID",
+          "purpose": "任务引用"
+        }
+      ],
+      "schema_version": 1,
+      "source_file": "DrawLotsConfig.json",
+      "table": "DrawLotsActivityConf"
+    },
+    "FortunePokerActivityConfig.json::FortunePokerConf": {
+      "activity": {
+        "end": {
+          "paths": [
+            "EndTimeStr"
+          ]
+        },
+        "name": {
+          "join": {
+            "foreign_key": "RuleID",
+            "key": "ID",
+            "table": "GameRuleConfig.RuleConf"
+          },
+          "paths": [
+            "Remarks"
+          ]
+        },
+        "start": {
+          "paths": [
+            "StartTimeStr"
+          ]
+        }
+      },
+      "branches": [
+        {
+          "config_links": [
+            {
+              "candidate_id": "cfg_646d6de80444cdcebf4d",
+              "disposition": "exclude",
+              "reason": "CumulativeDrawReward[].ItemID 匹配 GameItemConfig.ItemConf 710028，基础道具元数据仅用于解析奖励道具名称，非新增玩法，不整表投影"
+            },
+            {
+              "candidate_id": "cfg_00ab1330942ec993d833",
+              "disposition": "exclude",
+              "reason": "FlopConsumeConf.ItemID 匹配 GameItemConfig.ItemConf 710028，基础道具元数据仅用于解析消耗道具名称，非新增玩法，不整表投影"
+            },
+            {
+              "candidate_id": "cfg_a76be954e9418f15f2bc",
+              "disposition": "exclude",
+              "reason": "RuleID 匹配 GameRuleConfig.RuleConf ID 266，规则原文已由 named_rules 关联与 rules 原生解析完整呈现，整行投影会重复展示"
+            },
+            {
+              "candidate_id": "cfg_d19734cd6e992e6ca49f",
+              "disposition": "exclude",
+              "reason": "ShowGeneralSpriteItemID 匹配 GameItemConfig.ItemConf 700065，展示武将形象所用的道具编号，仅用于名称解析与界面展示，非参与、消耗或奖励内容"
+            },
+            {
+              "candidate_id": "cfg_562e4bf398802c42c3b5",
+              "disposition": "exclude",
+              "reason": "ScoreItemID 793012 在可读配置表中无匹配目标（unresolved_reference），未解析引用不可包含"
+            },
+            {
+              "candidate_id": "cfg_dab4a56ddea628f39937",
+              "disposition": "exclude",
+              "reason": "ProbabilityID 602 在可读配置表中无匹配目标（unresolved_reference），未解析概率配置引用不可包含"
+            },
+            {
+              "candidate_id": "cfg_03872f68138d74090d13",
+              "disposition": "exclude",
+              "reason": "PokerHands[].ItemID 的 250000、793012 在可读配置表中无匹配目标（unresolved_reference），未解析奖励引用不可包含"
+            }
+          ],
+          "explanation": "本期记录包含翻牌消耗、次数奖励与规则引用，无任务与商品列表。",
+          "ignored_record_fields": [
+            {
+              "path": "ConfID",
+              "reason": "活动配置主键编号，非玩家可见内容"
+            },
+            {
+              "path": "ScoreItemID",
+              "reason": "记录编号 793012 在可读配置表中无匹配目标，无法解析道具名称，不猜测展示"
+            },
+            {
+              "path": "ShowGeneralSpriteItemID",
+              "reason": "展示武将形象所用的道具编号，仅用于界面展示资源，非参与、消耗或奖励内容"
+            },
+            {
+              "path": "ProbabilityID",
+              "reason": "记录编号 602 在可读配置表中无匹配目标，概率配置引用未解析，不猜测展示"
+            },
+            {
+              "path": "PokerHands",
+              "reason": "牌型枚举编号 HandTyp 与奖励道具编号 250000、793012 在可读配置表中无匹配目标，无法解析为玩家可见牌型与道具名称"
+            },
+            {
+              "path": "DataKeepDays",
+              "reason": "服务端数据保留天数配置，非玩家参与、奖励或概率内容"
+            }
+          ],
+          "items": [],
+          "presentation": {
+            "role": "draw",
+            "sections": [
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "翻牌消耗"
+              },
+              {
+                "role": "reward",
+                "source": "config_sections",
+                "title": "抽奖次数奖励"
+              },
+              {
+                "role": "supplement",
+                "source": "rules"
+              }
+            ]
+          },
+          "record_sections": [
+            {
+              "columns": [
+                {
+                  "format": "item",
+                  "label": "道具",
+                  "path": "FlopConsumeConf.ItemID"
+                },
+                {
+                  "format": "number",
+                  "label": "数量",
+                  "path": "FlopConsumeConf.ItemNum"
+                }
+              ],
+              "title": "翻牌消耗"
+            },
+            {
+              "columns": [
+                {
+                  "format": "number",
+                  "label": "次数",
+                  "path": "Times"
+                },
+                {
+                  "format": "item",
+                  "label": "道具",
+                  "path": "ItemID"
+                },
+                {
+                  "format": "number",
+                  "label": "数量",
+                  "path": "ItemNum"
+                }
+              ],
+              "row_path": "CumulativeDrawReward",
+              "title": "抽奖次数奖励"
+            }
+          ],
+          "relations": [
+            {
+              "kind": "named_rules",
+              "required": true
+            }
+          ],
+          "rules": {
+            "id_paths": [
+              "RuleID"
+            ],
+            "match": {
+              "fields": [
+                "Remarks",
+                "Title",
+                "Desc"
+              ],
+              "id_path": "ID",
+              "name_paths": [
+                "Title",
+                "Remarks"
+              ],
+              "table": "GameRuleConfig.RuleConf"
+            }
+          },
+          "tasks": [],
+          "when": [
+            {
+              "op": "exists",
+              "path": "PokerHands"
+            }
+          ]
+        }
+      ],
+      "client_binding": {
+        "client_sha256": "e62abfde6adfbc79770ff67153ff8a3ebb5f3801ce1015b6f7b04cab3b2dadfd",
+        "semantics_sha256": "db3ccf62ef014ebafb06976bd42bd00bd5168649a2dc404f303df05e1b3ecf23"
+      },
+      "evidence": [
+        {
+          "path": "StartTimeStr",
+          "purpose": "活动开始时间"
+        },
+        {
+          "path": "EndTimeStr",
+          "purpose": "活动结束时间"
+        },
+        {
+          "path": "RuleID",
+          "purpose": "规则编号引用，并用于连接 GameRuleConfig.RuleConf 获取活动名与规则原文"
+        },
+        {
+          "path": "FlopConsumeConf",
+          "purpose": "翻牌消耗"
+        },
+        {
+          "path": "CumulativeDrawReward",
+          "purpose": "抽奖次数奖励"
+        },
+        {
+          "path": "PokerHands",
+          "purpose": "牌型奖励"
+        },
+        {
+          "path": "ShowGeneralSpriteItemID",
+          "purpose": "展示武将形象道具"
+        },
+        {
+          "path": "ProbabilityID",
+          "purpose": "概率配置引用"
+        },
+        {
+          "path": "ScoreItemID",
+          "purpose": "积分道具引用"
+        },
+        {
+          "path": "DataKeepDays",
+          "purpose": "数据保留天数"
+        }
+      ],
+      "schema_version": 1,
+      "source_file": "FortunePokerActivityConfig.json",
+      "table": "FortunePokerConf"
+    },
+    "HolidayActivityConfig.json::HolidaySecondTabConf": {
+      "activity": {
+        "end": {
+          "paths": [
+            "EndTime"
+          ]
+        },
+        "name": {
+          "paths": [
+            "SecondTabName"
+          ]
+        },
+        "start": {
+          "paths": [
+            "StartTime"
+          ]
+        }
+      },
+      "branches": [
+        {
+          "explanation": "适用于本期 HolidaySecondTabConf 中 ActivityType 为 80、仅含页签名称、起止时间、排序、活动类型与活动参数的记录结构。",
+          "ignored_record_fields": [
+            {
+              "path": "ConfID",
+              "reason": "配置主键，仅用于表内索引与关联定位，不是玩家可见内容。"
+            },
+            {
+              "path": "SortID",
+              "reason": "页签排序字段，仅用于界面顺序控制，不是玩家可见内容。"
+            },
+            {
+              "path": "ActivityType",
+              "reason": "客户端活动类型判别字段，仅用于分支识别，不是玩家可见内容。"
+            },
+            {
+              "path": "ActParam",
+              "reason": "活动参数编号数组，输入未提供可解析的官方关联配置或语义证据，无法确认其玩家可见含义，报告不展示该字段。"
+            }
+          ],
+          "items": [],
+          "relations": [],
+          "rules": {
+            "id_paths": []
+          },
+          "tasks": [],
+          "when": [
+            {
+              "op": "equals",
+              "path": "ActivityType",
+              "value": 80
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "SecondTabName",
+          "purpose": "活动名"
+        },
+        {
+          "path": "StartTime",
+          "purpose": "活动开始时间"
+        },
+        {
+          "path": "EndTime",
+          "purpose": "活动结束时间"
+        },
+        {
+          "path": "ConfID",
+          "purpose": "配置主键"
+        },
+        {
+          "path": "SortID",
+          "purpose": "页签排序"
+        },
+        {
+          "path": "ActivityType",
+          "purpose": "活动类型判别"
+        },
+        {
+          "path": "ActParam",
+          "purpose": "未解析的活动参数引用"
+        }
+      ],
+      "schema_version": 1,
+      "source_file": "HolidayActivityConfig.json",
+      "table": "HolidaySecondTabConf"
+    },
+    "HolidayActivityConfig.json::ModeActivityGlobalDropConf": {
+      "activity": {
+        "end": {
+          "paths": [
+            "EndTimeStr"
+          ]
+        },
+        "name": {
+          "paths": [
+            "Des"
+          ]
+        },
+        "start": {
+          "paths": [
+            "StartTimeStr"
+          ]
+        }
+      },
+      "branches": [
+        {
+          "explanation": "本期记录为全局掉落配置：ModeList 是模式编号数组，ItemID 是单个掉落道具引用，不构成任务列表、商品列表或规则引用列表。",
+          "items": [],
+          "tasks": [],
+          "when": [
+            {
+              "op": "exists",
+              "path": "ModeList"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "ActivityID",
+          "purpose": "活动记录编号"
+        },
+        {
+          "path": "StartTimeStr",
+          "purpose": "活动开始时间"
+        },
+        {
+          "path": "EndTimeStr",
+          "purpose": "活动结束时间"
+        },
+        {
+          "path": "ModeList",
+          "purpose": "参与模式编号列表"
+        },
+        {
+          "path": "ItemID",
+          "purpose": "单个掉落道具引用"
+        },
+        {
+          "path": "ItemNum",
+          "purpose": "掉落数量"
+        },
+        {
+          "path": "Des",
+          "purpose": "活动说明"
+        }
+      ],
+      "schema_version": 1,
+      "source_file": "HolidayActivityConfig.json",
+      "table": "ModeActivityGlobalDropConf"
+    },
+    "NationalCompetitionConfig.json::NationalCompetitionSeasonConf": {
+      "activity": {
+        "end": {
+          "paths": [
+            "AuditionCompetitionTime.EndTimeStr"
+          ]
+        },
+        "name": {
+          "paths": [
+            "Name"
+          ]
+        },
+        "start": {
+          "paths": [
+            "AuditionCompetitionTime.StartTimeStr"
+          ]
+        }
+      },
+      "branches": [
+        {
+          "config_links": [
+            {
+              "candidate_id": "cfg_ce020f8fbcf7e771b028",
+              "disposition": "exclude",
+              "reason": "当前输入候选中 SeasonID 的目标匹配行数为 0（unresolved_reference），无法关联任何可读配置表行。"
+            },
+            {
+              "candidate_id": "cfg_4bcc4c0dcc489feac833",
+              "disposition": "exclude",
+              "reason": "当前输入候选中 AuditionCompetitionRankList.ActivityID 的目标匹配行数为 0（unresolved_reference），无法关联任何可读配置表行。"
+            },
+            {
+              "candidate_id": "cfg_12866839f992e512b6fc",
+              "disposition": "exclude",
+              "reason": "当前输入候选中 KnockLiveChatRoomId 的目标匹配行数为 0（unresolved_reference），无法关联任何可读配置表行。"
+            }
+          ],
+          "explanation": "本期及含预约时间和未开放背景字段的全民赛记录结构。",
+          "ignored_record_fields": [
+            {
+              "path": "KnockLiveUrl",
+              "reason": "赛事直播推广链接，不属于玩家参与、奖励或概率信息。"
+            },
+            {
+              "path": "PCKnockLiveUrl",
+              "reason": "赛事直播推广链接，不属于玩家参与、奖励或概率信息。"
+            },
+            {
+              "path": "KnockLiveChatRoomId",
+              "reason": "记录编号在可读配置表中没有匹配目标，直播房间编号关联未解析。"
+            },
+            {
+              "path": "KnockoutSchedule",
+              "reason": "资源文件名，仅用于界面展示。"
+            },
+            {
+              "path": "UnOpenBg",
+              "reason": "资源文件名，仅用于未开放状态界面展示。"
+            }
+          ],
+          "items": [],
+          "presentation": {
+            "role": "core",
+            "sections": [
+              {
+                "role": "earn",
+                "source": "tasks"
+              },
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "赛制与积分"
+              },
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "海选对局时段"
+              },
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "连胜积分"
+              },
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "赛程时间"
+              },
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "海选排名范围"
+              },
+              {
+                "role": "reward",
+                "source": "config_sections",
+                "title": "阶段预览奖励"
+              }
+            ]
+          },
+          "record_sections": [
+            {
+              "columns": [
+                {
+                  "format": "number",
+                  "label": "赛季编号",
+                  "path": "SeasonID"
+                },
+                {
+                  "format": "number",
+                  "label": "对局次数上限",
+                  "path": "AuditionCompetitionDailyLimit"
+                },
+                {
+                  "format": "number",
+                  "label": "总对局次数上限",
+                  "path": "AuditionCompetitionTotalBattleNum"
+                },
+                {
+                  "format": "number",
+                  "label": "胜利积分",
+                  "path": "AuditionCompetitionBattleScore.Win"
+                },
+                {
+                  "format": "number",
+                  "label": "平局积分",
+                  "path": "AuditionCompetitionBattleScore.Draw"
+                },
+                {
+                  "format": "number",
+                  "label": "失败积分",
+                  "path": "AuditionCompetitionBattleScore.Lose"
+                },
+                {
+                  "format": "number",
+                  "label": "MVP积分",
+                  "path": "AuditionCompetitionBattleScore.Mvp"
+                }
+              ],
+              "title": "赛制与积分"
+            },
+            {
+              "columns": [
+                {
+                  "format": "text",
+                  "label": "开始时间",
+                  "path": "StartSectionStr"
+                },
+                {
+                  "format": "text",
+                  "label": "结束时间",
+                  "path": "EndSectionStr"
+                }
+              ],
+              "row_path": "AuditionCompetitionMatchTime",
+              "title": "海选对局时段"
+            },
+            {
+              "columns": [
+                {
+                  "format": "number",
+                  "label": "连胜场数",
+                  "path": "WinningStreak"
+                },
+                {
+                  "format": "number",
+                  "label": "额外积分",
+                  "path": "Score"
+                }
+              ],
+              "row_path": "AuditionCompetitionWinningStreakScore",
+              "title": "连胜积分"
+            },
+            {
+              "columns": [
+                {
+                  "format": "text",
+                  "label": "整体开始时间",
+                  "path": "ShowTime.StartTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "整体结束时间",
+                  "path": "ShowTime.EndTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "预约开始时间",
+                  "path": "ReserveTime.StartTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "预约结束时间",
+                  "path": "ReserveTime.EndTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "淘汰赛报名开始时间",
+                  "path": "KnockoutCompetitionSignUpTime.StartTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "淘汰赛报名结束时间",
+                  "path": "KnockoutCompetitionSignUpTime.EndTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "淘汰赛开始时间",
+                  "path": "KnockoutCompetitionTime.StartTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "淘汰赛结束时间",
+                  "path": "KnockoutCompetitionTime.EndTimeStr"
+                }
+              ],
+              "title": "赛程时间"
+            },
+            {
+              "columns": [
+                {
+                  "format": "number",
+                  "label": "排名人数上限",
+                  "path": "AuditionCompetitionRankList.MaxRankNum"
+                }
+              ],
+              "ignored_fields": [
+                {
+                  "path": "AuditionCompetitionRankList.ActivityID",
+                  "reason": "记录编号在可读配置表中没有匹配目标，排名活动编号关联未解析。"
+                }
+              ],
+              "title": "海选排名范围"
+            },
+            {
+              "columns": [
+                {
+                  "format": "number",
+                  "label": "阶段",
+                  "path": "Stage"
+                },
+                {
+                  "format": "reward",
+                  "label": "奖励",
+                  "path": "Reward"
+                }
+              ],
+              "row_path": "PreviewReward",
+              "title": "阶段预览奖励"
+            }
+          ],
+          "relations": [],
+          "tasks": [
+            {
+              "condition_fields": [
+                "TaskName",
+                "TaskDesc"
+              ],
+              "condition_join": {
+                "fields": [
+                  "ConditionName"
+                ],
+                "foreign_key": "TaskConditionID",
+                "key": "ConditionID",
+                "table": "TaskConfig.TaskConditionConf"
+              },
+              "join": {
+                "key": "TaskID",
+                "table": "TaskConfig.TaskConf"
+              },
+              "reward_fields": [
+                "TaskReward",
+                "TaskChooseReward"
+              ],
+              "task_id_paths": [
+                "AuditionCompetitionTasks"
+              ]
+            }
+          ],
+          "when": [
+            {
+              "op": "exists",
+              "path": "AuditionCompetitionTasks"
+            },
+            {
+              "op": "exists",
+              "path": "ReserveTime"
+            },
+            {
+              "op": "exists",
+              "path": "UnOpenBg"
+            }
+          ]
+        },
+        {
+          "config_links": [
+            {
+              "candidate_id": "cfg_ce020f8fbcf7e771b028",
+              "disposition": "exclude",
+              "reason": "当前输入候选中 SeasonID 的目标匹配行数为 0（unresolved_reference），无法关联任何可读配置表行。"
+            },
+            {
+              "candidate_id": "cfg_4bcc4c0dcc489feac833",
+              "disposition": "exclude",
+              "reason": "当前输入候选中 AuditionCompetitionRankList.ActivityID 的目标匹配行数为 0（unresolved_reference），无法关联任何可读配置表行。"
+            },
+            {
+              "candidate_id": "cfg_12866839f992e512b6fc",
+              "disposition": "exclude",
+              "reason": "当前输入候选中 KnockLiveChatRoomId 的目标匹配行数为 0（unresolved_reference），无法关联任何可读配置表行。"
+            }
+          ],
+          "explanation": "含预约时间但无未开放背景字段的历史全民赛记录结构。",
+          "ignored_record_fields": [
+            {
+              "path": "KnockLiveUrl",
+              "reason": "赛事直播推广链接，不属于玩家参与、奖励或概率信息。"
+            },
+            {
+              "path": "PCKnockLiveUrl",
+              "reason": "赛事直播推广链接，不属于玩家参与、奖励或概率信息。"
+            },
+            {
+              "path": "KnockLiveChatRoomId",
+              "reason": "记录编号在可读配置表中没有匹配目标，直播房间编号关联未解析。"
+            },
+            {
+              "path": "KnockoutSchedule",
+              "reason": "资源文件名，仅用于界面展示。"
+            }
+          ],
+          "items": [],
+          "presentation": {
+            "role": "core",
+            "sections": [
+              {
+                "role": "earn",
+                "source": "tasks"
+              },
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "赛制与积分"
+              },
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "海选对局时段"
+              },
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "连胜积分"
+              },
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "赛程时间"
+              },
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "海选排名范围"
+              },
+              {
+                "role": "reward",
+                "source": "config_sections",
+                "title": "阶段预览奖励"
+              }
+            ]
+          },
+          "record_sections": [
+            {
+              "columns": [
+                {
+                  "format": "number",
+                  "label": "赛季编号",
+                  "path": "SeasonID"
+                },
+                {
+                  "format": "number",
+                  "label": "对局次数上限",
+                  "path": "AuditionCompetitionDailyLimit"
+                },
+                {
+                  "format": "number",
+                  "label": "总对局次数上限",
+                  "path": "AuditionCompetitionTotalBattleNum"
+                },
+                {
+                  "format": "number",
+                  "label": "胜利积分",
+                  "path": "AuditionCompetitionBattleScore.Win"
+                },
+                {
+                  "format": "number",
+                  "label": "平局积分",
+                  "path": "AuditionCompetitionBattleScore.Draw"
+                },
+                {
+                  "format": "number",
+                  "label": "失败积分",
+                  "path": "AuditionCompetitionBattleScore.Lose"
+                },
+                {
+                  "format": "number",
+                  "label": "MVP积分",
+                  "path": "AuditionCompetitionBattleScore.Mvp"
+                }
+              ],
+              "title": "赛制与积分"
+            },
+            {
+              "columns": [
+                {
+                  "format": "text",
+                  "label": "开始时间",
+                  "path": "StartSectionStr"
+                },
+                {
+                  "format": "text",
+                  "label": "结束时间",
+                  "path": "EndSectionStr"
+                }
+              ],
+              "row_path": "AuditionCompetitionMatchTime",
+              "title": "海选对局时段"
+            },
+            {
+              "columns": [
+                {
+                  "format": "number",
+                  "label": "连胜场数",
+                  "path": "WinningStreak"
+                },
+                {
+                  "format": "number",
+                  "label": "额外积分",
+                  "path": "Score"
+                }
+              ],
+              "row_path": "AuditionCompetitionWinningStreakScore",
+              "title": "连胜积分"
+            },
+            {
+              "columns": [
+                {
+                  "format": "text",
+                  "label": "整体开始时间",
+                  "path": "ShowTime.StartTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "整体结束时间",
+                  "path": "ShowTime.EndTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "预约开始时间",
+                  "path": "ReserveTime.StartTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "预约结束时间",
+                  "path": "ReserveTime.EndTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "淘汰赛报名开始时间",
+                  "path": "KnockoutCompetitionSignUpTime.StartTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "淘汰赛报名结束时间",
+                  "path": "KnockoutCompetitionSignUpTime.EndTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "淘汰赛开始时间",
+                  "path": "KnockoutCompetitionTime.StartTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "淘汰赛结束时间",
+                  "path": "KnockoutCompetitionTime.EndTimeStr"
+                }
+              ],
+              "title": "赛程时间"
+            },
+            {
+              "columns": [
+                {
+                  "format": "number",
+                  "label": "排名人数上限",
+                  "path": "AuditionCompetitionRankList.MaxRankNum"
+                }
+              ],
+              "ignored_fields": [
+                {
+                  "path": "AuditionCompetitionRankList.ActivityID",
+                  "reason": "记录编号在可读配置表中没有匹配目标，排名活动编号关联未解析。"
+                }
+              ],
+              "title": "海选排名范围"
+            },
+            {
+              "columns": [
+                {
+                  "format": "number",
+                  "label": "阶段",
+                  "path": "Stage"
+                },
+                {
+                  "format": "reward",
+                  "label": "奖励",
+                  "path": "Reward"
+                }
+              ],
+              "row_path": "PreviewReward",
+              "title": "阶段预览奖励"
+            }
+          ],
+          "relations": [],
+          "tasks": [
+            {
+              "condition_fields": [
+                "TaskName",
+                "TaskDesc"
+              ],
+              "condition_join": {
+                "fields": [
+                  "ConditionName"
+                ],
+                "foreign_key": "TaskConditionID",
+                "key": "ConditionID",
+                "table": "TaskConfig.TaskConditionConf"
+              },
+              "join": {
+                "key": "TaskID",
+                "table": "TaskConfig.TaskConf"
+              },
+              "reward_fields": [
+                "TaskReward",
+                "TaskChooseReward"
+              ],
+              "task_id_paths": [
+                "AuditionCompetitionTasks"
+              ]
+            }
+          ],
+          "when": [
+            {
+              "op": "exists",
+              "path": "AuditionCompetitionTasks"
+            },
+            {
+              "op": "exists",
+              "path": "ReserveTime"
+            },
+            {
+              "op": "not_exists",
+              "path": "UnOpenBg"
+            }
+          ]
+        },
+        {
+          "config_links": [
+            {
+              "candidate_id": "cfg_ce020f8fbcf7e771b028",
+              "disposition": "exclude",
+              "reason": "当前输入候选中 SeasonID 的目标匹配行数为 0（unresolved_reference），无法关联任何可读配置表行。"
+            },
+            {
+              "candidate_id": "cfg_4bcc4c0dcc489feac833",
+              "disposition": "exclude",
+              "reason": "当前输入候选中 AuditionCompetitionRankList.ActivityID 的目标匹配行数为 0（unresolved_reference），无法关联任何可读配置表行。"
+            },
+            {
+              "candidate_id": "cfg_12866839f992e512b6fc",
+              "disposition": "exclude",
+              "reason": "当前输入候选中 KnockLiveChatRoomId 的目标匹配行数为 0（unresolved_reference），无法关联任何可读配置表行。"
+            }
+          ],
+          "explanation": "无预约时间和未开放背景字段的历史全民赛记录结构。",
+          "ignored_record_fields": [
+            {
+              "path": "KnockLiveUrl",
+              "reason": "赛事直播推广链接，不属于玩家参与、奖励或概率信息。"
+            },
+            {
+              "path": "PCKnockLiveUrl",
+              "reason": "赛事直播推广链接，不属于玩家参与、奖励或概率信息。"
+            },
+            {
+              "path": "KnockLiveChatRoomId",
+              "reason": "记录编号在可读配置表中没有匹配目标，直播房间编号关联未解析。"
+            },
+            {
+              "path": "KnockoutSchedule",
+              "reason": "资源文件名，仅用于界面展示。"
+            }
+          ],
+          "items": [],
+          "presentation": {
+            "role": "core",
+            "sections": [
+              {
+                "role": "earn",
+                "source": "tasks"
+              },
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "赛制与积分"
+              },
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "海选对局时段"
+              },
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "连胜积分"
+              },
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "赛程时间"
+              },
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "海选排名范围"
+              },
+              {
+                "role": "reward",
+                "source": "config_sections",
+                "title": "阶段预览奖励"
+              }
+            ]
+          },
+          "record_sections": [
+            {
+              "columns": [
+                {
+                  "format": "number",
+                  "label": "赛季编号",
+                  "path": "SeasonID"
+                },
+                {
+                  "format": "number",
+                  "label": "对局次数上限",
+                  "path": "AuditionCompetitionDailyLimit"
+                },
+                {
+                  "format": "number",
+                  "label": "总对局次数上限",
+                  "path": "AuditionCompetitionTotalBattleNum"
+                },
+                {
+                  "format": "number",
+                  "label": "胜利积分",
+                  "path": "AuditionCompetitionBattleScore.Win"
+                },
+                {
+                  "format": "number",
+                  "label": "平局积分",
+                  "path": "AuditionCompetitionBattleScore.Draw"
+                },
+                {
+                  "format": "number",
+                  "label": "失败积分",
+                  "path": "AuditionCompetitionBattleScore.Lose"
+                },
+                {
+                  "format": "number",
+                  "label": "MVP积分",
+                  "path": "AuditionCompetitionBattleScore.Mvp"
+                }
+              ],
+              "title": "赛制与积分"
+            },
+            {
+              "columns": [
+                {
+                  "format": "text",
+                  "label": "开始时间",
+                  "path": "StartSectionStr"
+                },
+                {
+                  "format": "text",
+                  "label": "结束时间",
+                  "path": "EndSectionStr"
+                }
+              ],
+              "row_path": "AuditionCompetitionMatchTime",
+              "title": "海选对局时段"
+            },
+            {
+              "columns": [
+                {
+                  "format": "number",
+                  "label": "连胜场数",
+                  "path": "WinningStreak"
+                },
+                {
+                  "format": "number",
+                  "label": "额外积分",
+                  "path": "Score"
+                }
+              ],
+              "row_path": "AuditionCompetitionWinningStreakScore",
+              "title": "连胜积分"
+            },
+            {
+              "columns": [
+                {
+                  "format": "text",
+                  "label": "整体开始时间",
+                  "path": "ShowTime.StartTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "整体结束时间",
+                  "path": "ShowTime.EndTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "淘汰赛报名开始时间",
+                  "path": "KnockoutCompetitionSignUpTime.StartTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "淘汰赛报名结束时间",
+                  "path": "KnockoutCompetitionSignUpTime.EndTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "淘汰赛开始时间",
+                  "path": "KnockoutCompetitionTime.StartTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "淘汰赛结束时间",
+                  "path": "KnockoutCompetitionTime.EndTimeStr"
+                }
+              ],
+              "title": "赛程时间"
+            },
+            {
+              "columns": [
+                {
+                  "format": "number",
+                  "label": "排名人数上限",
+                  "path": "AuditionCompetitionRankList.MaxRankNum"
+                }
+              ],
+              "ignored_fields": [
+                {
+                  "path": "AuditionCompetitionRankList.ActivityID",
+                  "reason": "记录编号在可读配置表中没有匹配目标，排名活动编号关联未解析。"
+                }
+              ],
+              "title": "海选排名范围"
+            },
+            {
+              "columns": [
+                {
+                  "format": "number",
+                  "label": "阶段",
+                  "path": "Stage"
+                },
+                {
+                  "format": "reward",
+                  "label": "奖励",
+                  "path": "Reward"
+                }
+              ],
+              "row_path": "PreviewReward",
+              "title": "阶段预览奖励"
+            }
+          ],
+          "relations": [],
+          "tasks": [
+            {
+              "condition_fields": [
+                "TaskName",
+                "TaskDesc"
+              ],
+              "condition_join": {
+                "fields": [
+                  "ConditionName"
+                ],
+                "foreign_key": "TaskConditionID",
+                "key": "ConditionID",
+                "table": "TaskConfig.TaskConditionConf"
+              },
+              "join": {
+                "key": "TaskID",
+                "table": "TaskConfig.TaskConf"
+              },
+              "reward_fields": [
+                "TaskReward",
+                "TaskChooseReward"
+              ],
+              "task_id_paths": [
+                "AuditionCompetitionTasks"
+              ]
+            }
+          ],
+          "when": [
+            {
+              "op": "exists",
+              "path": "AuditionCompetitionTasks"
+            },
+            {
+              "op": "not_exists",
+              "path": "ReserveTime"
+            },
+            {
+              "op": "not_exists",
+              "path": "UnOpenBg"
+            }
+          ]
+        }
+      ],
+      "client_binding": {
+        "client_sha256": "e62abfde6adfbc79770ff67153ff8a3ebb5f3801ce1015b6f7b04cab3b2dadfd",
+        "semantics_sha256": "70537fa830a38ca154da93ffa84c049e31c46cd7562d344f698c08f661075bfb"
+      },
+      "evidence": [
+        {
+          "path": "Name",
+          "purpose": "活动名"
+        },
+        {
+          "path": "AuditionCompetitionTime.StartTimeStr",
+          "purpose": "活动开始时间"
+        },
+        {
+          "path": "AuditionCompetitionTime.EndTimeStr",
+          "purpose": "活动结束时间"
+        },
+        {
+          "path": "AuditionCompetitionTasks",
+          "purpose": "任务引用列表"
+        },
+        {
+          "path": "SeasonID",
+          "purpose": "赛季编号"
+        },
+        {
+          "path": "ShowTime",
+          "purpose": "整体展示时间"
+        },
+        {
+          "path": "ReserveTime",
+          "purpose": "预约时间"
+        },
+        {
+          "path": "KnockoutCompetitionSignUpTime",
+          "purpose": "淘汰赛报名时间"
+        },
+        {
+          "path": "KnockoutCompetitionTime",
+          "purpose": "淘汰赛时间"
+        },
+        {
+          "path": "AuditionCompetitionMatchTime",
+          "purpose": "海选对局时段"
+        },
+        {
+          "path": "AuditionCompetitionDailyLimit",
+          "purpose": "对局次数上限"
+        },
+        {
+          "path": "AuditionCompetitionTotalBattleNum",
+          "purpose": "总对局次数上限"
+        },
+        {
+          "path": "AuditionCompetitionBattleScore",
+          "purpose": "对局积分规则"
+        },
+        {
+          "path": "AuditionCompetitionWinningStreakScore",
+          "purpose": "连胜积分规则"
+        },
+        {
+          "path": "PreviewReward",
+          "purpose": "阶段预览奖励"
+        },
+        {
+          "path": "AuditionCompetitionRankList.MaxRankNum",
+          "purpose": "排名人数上限"
+        }
+      ],
+      "schema_version": 1,
+      "source_file": "NationalCompetitionConfig.json",
+      "table": "NationalCompetitionSeasonConf"
+    },
+    "RankRewardConfig.json::RankActivityConf": {
+      "activity": {
+        "end": {
+          "paths": [
+            "EndTimeStr"
+          ]
+        },
+        "name": {
+          "paths": [
+            "RankScoreName",
+            "RankActivityName"
+          ]
+        },
+        "start": {
+          "paths": [
+            "StartTimeStr"
+          ]
+        }
+      },
+      "branches": [
+        {
+          "config_links": [
+            {
+              "candidate_id": "cfg_b9a0286307cbb8c66dc0",
+              "disposition": "exclude",
+              "reason": "该候选仅提供排行积分道具的基础名称、资源与限制元数据，属于名称解析字典，不是独立奖励或兑换商品；道具名称已由本行 ItemID 栏目以道具格式呈现，不整表投影。"
+            },
+            {
+              "candidate_id": "cfg_e5d2687df1c56e9eb046",
+              "columns": [
+                {
+                  "format": "item",
+                  "label": "奖励道具",
+                  "path": "ItemID"
+                },
+                {
+                  "format": "number",
+                  "label": "数量",
+                  "path": "Num"
+                }
+              ],
+              "disposition": "include",
+              "ignored_fields": [
+                {
+                  "path": "ConfID",
+                  "reason": "奖励组配置主键，仅用于关联索引"
+                }
+              ],
+              "row_path": "reward",
+              "source_columns": [
+                {
+                  "format": "number",
+                  "label": "名次",
+                  "path": "rank"
+                }
+              ],
+              "title": "QQ排行奖励"
+            },
+            {
+              "candidate_id": "cfg_38ebde7536203595096a",
+              "columns": [
+                {
+                  "format": "item",
+                  "label": "奖励道具",
+                  "path": "ItemID"
+                },
+                {
+                  "format": "number",
+                  "label": "数量",
+                  "path": "Num"
+                }
+              ],
+              "disposition": "include",
+              "ignored_fields": [
+                {
+                  "path": "ConfID",
+                  "reason": "奖励组配置主键，仅用于关联索引"
+                }
+              ],
+              "row_path": "reward",
+              "source_columns": [
+                {
+                  "format": "number",
+                  "label": "名次",
+                  "path": "rank"
+                }
+              ],
+              "title": "排行奖励"
+            }
+          ],
+          "explanation": "适用于包含排行积分道具及名次奖励列表的榜单记录（本期铜雀夺袍）。",
+          "ignored_record_fields": [
+            {
+              "path": "ConfID",
+              "reason": "榜单配置主键，仅用于内部索引"
+            },
+            {
+              "path": "RankActivityType",
+              "reason": "客户端榜单类型枚举，输入未提供可核验的展示名称，不直接公开枚举编号"
+            }
+          ],
+          "items": [],
+          "presentation": {
+            "role": "core",
+            "sections": [
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "榜单信息"
+              },
+              {
+                "role": "reward",
+                "source": "config_sections",
+                "title": "排行奖励"
+              },
+              {
+                "role": "reward",
+                "source": "config_sections",
+                "title": "QQ排行奖励"
+              }
+            ]
+          },
+          "record_sections": [
+            {
+              "columns": [
+                {
+                  "format": "text",
+                  "label": "积分名称",
+                  "path": "RankScoreName"
+                },
+                {
+                  "format": "text",
+                  "label": "展示结束时间",
+                  "path": "ShowEndTimeStr"
+                },
+                {
+                  "format": "number",
+                  "label": "刷新周期",
+                  "path": "RefreshPeriod"
+                },
+                {
+                  "format": "item",
+                  "label": "排行积分道具",
+                  "path": "ItemID"
+                },
+                {
+                  "format": "number",
+                  "label": "榜单人数上限",
+                  "path": "RankMaxNum"
+                }
+              ],
+              "title": "榜单信息"
+            }
+          ],
+          "relations": [],
+          "tasks": [],
+          "when": [
+            {
+              "op": "exists",
+              "path": "ItemID"
+            }
+          ]
+        },
+        {
+          "config_links": [
+            {
+              "candidate_id": "cfg_b9a0286307cbb8c66dc0",
+              "disposition": "exclude",
+              "reason": "本分支记录不含 ItemID 字段，无排行积分道具可解析。"
+            },
+            {
+              "candidate_id": "cfg_e5d2687df1c56e9eb046",
+              "disposition": "exclude",
+              "reason": "本分支记录不含 QQReward 字段，关联不适用。"
+            },
+            {
+              "candidate_id": "cfg_38ebde7536203595096a",
+              "disposition": "exclude",
+              "reason": "本分支记录不含 Reward 字段，关联不适用。"
+            }
+          ],
+          "explanation": "适用于不含排行积分道具和名次奖励列表的榜单记录（本期全民积分赛）。",
+          "ignored_record_fields": [
+            {
+              "path": "ConfID",
+              "reason": "榜单配置主键，仅用于内部索引"
+            },
+            {
+              "path": "RankActivityType",
+              "reason": "客户端榜单类型枚举，输入未提供可核验的展示名称，不直接公开枚举编号"
+            }
+          ],
+          "items": [],
+          "presentation": {
+            "role": "core",
+            "sections": [
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "榜单信息"
+              }
+            ]
+          },
+          "record_sections": [
+            {
+              "columns": [
+                {
+                  "format": "text",
+                  "label": "积分名称",
+                  "path": "RankScoreName"
+                },
+                {
+                  "format": "text",
+                  "label": "展示结束时间",
+                  "path": "ShowEndTimeStr"
+                },
+                {
+                  "format": "number",
+                  "label": "刷新周期",
+                  "path": "RefreshPeriod"
+                },
+                {
+                  "format": "number",
+                  "label": "榜单人数上限",
+                  "path": "RankMaxNum"
+                }
+              ],
+              "title": "榜单信息"
+            }
+          ],
+          "relations": [],
+          "tasks": [],
+          "when": [
+            {
+              "op": "not_exists",
+              "path": "ItemID"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "RankScoreName",
+          "purpose": "积分名称"
+        },
+        {
+          "path": "RankActivityName",
+          "purpose": "活动名"
+        },
+        {
+          "path": "StartTimeStr",
+          "purpose": "活动开始时间"
+        },
+        {
+          "path": "EndTimeStr",
+          "purpose": "活动结束时间"
+        },
+        {
+          "path": "ShowEndTimeStr",
+          "purpose": "展示结束时间"
+        },
+        {
+          "path": "RefreshPeriod",
+          "purpose": "刷新周期"
+        },
+        {
+          "path": "ItemID",
+          "purpose": "排行积分道具编号"
+        },
+        {
+          "path": "RankMaxNum",
+          "purpose": "榜单人数上限"
+        },
+        {
+          "path": "Reward[0].rank",
+          "purpose": "排行奖励名次"
+        },
+        {
+          "path": "Reward[0].rewardID",
+          "purpose": "排行奖励组编号"
+        },
+        {
+          "path": "QQReward[0].rank",
+          "purpose": "QQ排行奖励名次"
+        },
+        {
+          "path": "QQReward[0].rewardID",
+          "purpose": "QQ排行奖励组编号"
+        },
+        {
+          "path": "RankActivityType",
+          "purpose": "榜单类型编号（不展示）"
+        },
+        {
+          "path": "ConfID",
+          "purpose": "配置主键"
+        }
+      ],
+      "schema_version": 1,
+      "source_file": "RankRewardConfig.json",
+      "table": "RankActivityConf"
+    },
+    "TaskSecTypeConfig.json::ModeActivityGlobalDropConf": {
+      "activity": {
+        "end": {
+          "paths": [
+            "EndTimeStr"
+          ]
+        },
+        "name": {
+          "paths": [
+            "Des"
+          ]
+        },
+        "start": {
+          "paths": [
+            "StartTimeStr"
+          ]
+        }
+      },
+      "branches": [
+        {
+          "explanation": "本期记录为全局掉落配置，包含模式编号列表与单项掉落物品，不含任务、商品列表或规则引用。",
+          "items": [],
+          "tasks": [],
+          "when": [
+            {
+              "op": "exists",
+              "path": "ModeList"
+            },
+            {
+              "op": "exists",
+              "path": "ItemID"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Des",
+          "purpose": "活动说明展示文本"
+        },
+        {
+          "path": "StartTimeStr",
+          "purpose": "活动开始时间"
+        },
+        {
+          "path": "EndTimeStr",
+          "purpose": "活动结束时间"
+        },
+        {
+          "path": "ModeList",
+          "purpose": "投放模式引用"
+        },
+        {
+          "path": "ItemID",
+          "purpose": "掉落物品引用"
+        }
+      ],
+      "schema_version": 1,
+      "source_file": "TaskSecTypeConfig.json",
+      "table": "ModeActivityGlobalDropConf"
+    },
+    "ThemeActivityConfig.json::ShareNumberConf": {
+      "activity": {
+        "end": {
+          "paths": [
+            "EndTimeStr"
+          ]
+        },
+        "name": {
+          "paths": [
+            "ShareNumberPrefix"
+          ]
+        },
+        "start": {
+          "paths": [
+            "StartTimeStr"
+          ]
+        }
+      },
+      "branches": [
+        {
+          "config_links": [
+            {
+              "candidate_id": "cfg_2a476e3f2d27d4725206",
+              "disposition": "exclude",
+              "reason": "该候选为 ShareAwardItemID=990158 对应的基础道具名称与资源元数据，仅用于解析奖励道具的展示名称；实际奖励由本行 ShareAwardItemID 与 ShareAwardItemNum 在“分享奖励”栏呈现，不应把基础道具元数据重复投影为新增玩法或奖励行。"
+            }
+          ],
+          "explanation": "本期分享编号配置记录以 StartTimeStr 与 EndTimeStr 给出活动期段，并在本行内给出分享数量、使用数量及分享奖励道具与数量。",
+          "ignored_record_fields": [
+            {
+              "path": "ConfID",
+              "reason": "配置主键，仅供内部关联检索，不属于玩家可见内容。"
+            }
+          ],
+          "items": [],
+          "presentation": {
+            "role": "core",
+            "sections": [
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "分享次数配置"
+              },
+              {
+                "role": "reward",
+                "source": "config_sections",
+                "title": "分享奖励"
+              }
+            ]
+          },
+          "record_sections": [
+            {
+              "columns": [
+                {
+                  "format": "number",
+                  "label": "分享数量",
+                  "path": "ShareNum"
+                },
+                {
+                  "format": "number",
+                  "label": "使用数量",
+                  "path": "ShareUseNum"
+                }
+              ],
+              "title": "分享次数配置"
+            },
+            {
+              "columns": [
+                {
+                  "format": "item",
+                  "label": "奖励道具",
+                  "path": "ShareAwardItemID"
+                },
+                {
+                  "format": "number",
+                  "label": "奖励数量",
+                  "path": "ShareAwardItemNum"
+                }
+              ],
+              "title": "分享奖励"
+            }
+          ],
+          "relations": [],
+          "tasks": [],
+          "when": [
+            {
+              "op": "exists",
+              "path": "StartTimeStr"
+            },
+            {
+              "op": "exists",
+              "path": "ShareAwardItemID"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "ShareNumberPrefix",
+          "purpose": "活动名称"
+        },
+        {
+          "path": "StartTimeStr",
+          "purpose": "活动开始时间"
+        },
+        {
+          "path": "EndTimeStr",
+          "purpose": "活动结束时间"
+        },
+        {
+          "path": "ShareNum",
+          "purpose": "分享数量配置"
+        },
+        {
+          "path": "ShareUseNum",
+          "purpose": "使用数量配置"
+        },
+        {
+          "path": "ShareAwardItemID",
+          "purpose": "分享奖励道具"
+        },
+        {
+          "path": "ShareAwardItemNum",
+          "purpose": "分享奖励数量"
+        }
+      ],
+      "schema_version": 1,
+      "semantic_claims": [],
+      "source_file": "ThemeActivityConfig.json",
+      "table": "ShareNumberConf"
+    },
+    "ThemeActivityConfig.json::ThemeActivityEnterConf": {
+      "activity": {
+        "end": {
+          "paths": [
+            "EndTime"
+          ]
+        },
+        "name": {
+          "paths": [
+            "ActivityName"
+          ]
+        },
+        "start": {
+          "paths": [
+            "StartTime"
+          ]
+        }
+      },
+      "branches": [
+        {
+          "config_links": [
+            {
+              "candidate_id": "cfg_beb316e4e314aaec821c",
+              "disposition": "exclude",
+              "reason": "候选来自本表字段 FirstTabID[]（编号 107、108、109、110、111、112），matched_rows=0、confidence=unresolved_reference 且 target_path 与目标表均为空：在可读配置表中没有对应目标行可回读，无法呈现任何官方内容；该字段本身只承担客户端入口页签导航，不是玩家可见的任务、商品、奖励或概率数据。"
+            }
+          ],
+          "explanation": "本期两条记录（记录15周年庆典、记录16回归有礼）结构相同：只有活动名、起止时间、分时段入口资源、页签编号与排序字段，没有任务列表、商品列表或掉落列表；历史期段记录结构同形，仅资源与页签编号不同。",
+          "ignored_record_fields": [
+            {
+              "path": "ConfID",
+              "reason": "记录主键编号，仅用于表内唯一标识与跨表关联，不展示给玩家，也不构成活动内容"
+            },
+            {
+              "path": "ActivityBtnType",
+              "reason": "活动入口按钮类型编号，仅供客户端选择入口控件样式，不含玩家可读的名称、条件或奖励"
+            },
+            {
+              "path": "Resource",
+              "reason": "入口动画与图标资源名，只指向美术素材文件，不含玩家可读内容"
+            },
+            {
+              "path": "FirstTabID",
+              "reason": "页签编号数组，用于客户端内部页签导航定位，这些编号在可读配置表中无匹配目标行，不是玩家可见内容"
+            },
+            {
+              "path": "TitleResource",
+              "reason": "页签标题的美术资源名，标题文字本身取自活动名称字段，本字段只指向素材文件"
+            },
+            {
+              "path": "SortID",
+              "reason": "列表排序序号，只决定展示先后顺序，不构成玩家可见内容"
+            },
+            {
+              "path": "TabTyp",
+              "reason": "页签类型标记，用于客户端区分页签样式分支，不含玩家可读语义"
+            }
+          ],
+          "items": [],
+          "presentation": {
+            "role": "core",
+            "sections": [
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "入口开放时段"
+              },
+              {
+                "role": "supplement",
+                "source": "rules"
+              }
+            ]
+          },
+          "record_sections": [
+            {
+              "columns": [
+                {
+                  "format": "text",
+                  "label": "入口开放开始时间",
+                  "path": "StartTimeStr"
+                },
+                {
+                  "format": "text",
+                  "label": "入口开放结束时间",
+                  "path": "EndTimeStr"
+                }
+              ],
+              "ignored_fields": [
+                {
+                  "path": "Resource",
+                  "reason": "该时段的入口美术资源名，只指向素材文件，不含玩家可读内容"
+                },
+                {
+                  "path": "PCEffectName",
+                  "reason": "电脑端入口特效文件名，只用于客户端表现，不含玩家可读内容"
+                },
+                {
+                  "path": "YDEffectName",
+                  "reason": "移动端入口特效文件名，只用于客户端表现，不含玩家可读内容"
+                },
+                {
+                  "path": "NeedEffect",
+                  "reason": "客户端控制入口特效开关的整数标记，属于内部表现参数，不构成玩家可见信息"
+                }
+              ],
+              "row_path": "EnterSpecifiesTimeResource",
+              "title": "入口开放时段"
+            }
+          ],
+          "relations": [],
+          "rules": {
+            "id_paths": [],
+            "match": {
+              "fields": [
+                "Remarks",
+                "Desc"
+              ],
+              "id_path": "ID",
+              "name_paths": [
+                "Remarks",
+                "Title"
+              ],
+              "table": "GameRuleConfig.RuleConf"
+            }
+          },
+          "tasks": [],
+          "when": [
+            {
+              "op": "nonempty",
+              "path": "ActivityName"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "ActivityName",
+          "purpose": "活动名"
+        },
+        {
+          "path": "StartTime",
+          "purpose": "活动开始时间"
+        },
+        {
+          "path": "EndTime",
+          "purpose": "活动结束时间"
+        },
+        {
+          "path": "ConfID",
+          "purpose": "记录主键"
+        },
+        {
+          "path": "EnterSpecifiesTimeResource[0].StartTimeStr",
+          "purpose": "分时段入口起始时间"
+        },
+        {
+          "path": "EnterSpecifiesTimeResource[0].EndTimeStr",
+          "purpose": "分时段入口结束时间"
+        }
+      ],
+      "schema_version": 1,
+      "source_file": "ThemeActivityConfig.json",
+      "table": "ThemeActivityEnterConf"
+    }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-12-24T19:33:36",
+  "version": "664fe9dca1f5"
+}
