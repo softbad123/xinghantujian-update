@@ -405,27 +405,8 @@
       },
       "branches": [
         {
-          "explanation": "适用于本期 HolidaySecondTabConf 中 ActivityType 为 80、仅含页签名称、起止时间、排序、活动类型与活动参数的记录结构。",
-          "ignored_record_fields": [
-            {
-              "path": "ConfID",
-              "reason": "配置主键，仅用于表内索引与关联定位，不是玩家可见内容。"
-            },
-            {
-              "path": "SortID",
-              "reason": "页签排序字段，仅用于界面顺序控制，不是玩家可见内容。"
-            },
-            {
-              "path": "ActivityType",
-              "reason": "客户端活动类型判别字段，仅用于分支识别，不是玩家可见内容。"
-            },
-            {
-              "path": "ActParam",
-              "reason": "活动参数编号数组，输入未提供可解析的官方关联配置或语义证据，无法确认其玩家可见含义，报告不展示该字段。"
-            }
-          ],
+          "explanation": "本期连连看记录结构：仅含活动基础字段，无任务、商品或规则编号引用。",
           "items": [],
-          "relations": [],
           "rules": {
             "id_paths": []
           },
@@ -434,7 +415,22 @@
             {
               "op": "equals",
               "path": "ActivityType",
-              "value": 80
+              "value": "47"
+            }
+          ]
+        },
+        {
+          "explanation": "本期充值热力记录结构：仅含活动基础字段，无任务、商品或规则编号引用。",
+          "items": [],
+          "rules": {
+            "id_paths": []
+          },
+          "tasks": [],
+          "when": [
+            {
+              "op": "equals",
+              "path": "ActivityType",
+              "value": "60"
             }
           ]
         }
@@ -453,20 +449,12 @@
           "purpose": "活动结束时间"
         },
         {
-          "path": "ConfID",
-          "purpose": "配置主键"
-        },
-        {
-          "path": "SortID",
-          "purpose": "页签排序"
-        },
-        {
           "path": "ActivityType",
-          "purpose": "活动类型判别"
+          "purpose": "记录结构判别字段"
         },
         {
-          "path": "ActParam",
-          "purpose": "未解析的活动参数引用"
+          "path": "ConfID",
+          "purpose": "活动记录标识"
         }
       ],
       "schema_version": 1,
@@ -1448,7 +1436,6 @@
         },
         "name": {
           "paths": [
-            "RankScoreName",
             "RankActivityName"
           ]
         },
@@ -1460,230 +1447,19 @@
       },
       "branches": [
         {
-          "config_links": [
-            {
-              "candidate_id": "cfg_b9a0286307cbb8c66dc0",
-              "disposition": "exclude",
-              "reason": "该候选仅提供排行积分道具的基础名称、资源与限制元数据，属于名称解析字典，不是独立奖励或兑换商品；道具名称已由本行 ItemID 栏目以道具格式呈现，不整表投影。"
-            },
-            {
-              "candidate_id": "cfg_e5d2687df1c56e9eb046",
-              "columns": [
-                {
-                  "format": "item",
-                  "label": "奖励道具",
-                  "path": "ItemID"
-                },
-                {
-                  "format": "number",
-                  "label": "数量",
-                  "path": "Num"
-                }
-              ],
-              "disposition": "include",
-              "ignored_fields": [
-                {
-                  "path": "ConfID",
-                  "reason": "奖励组配置主键，仅用于关联索引"
-                }
-              ],
-              "row_path": "reward",
-              "source_columns": [
-                {
-                  "format": "number",
-                  "label": "名次",
-                  "path": "rank"
-                }
-              ],
-              "title": "QQ排行奖励"
-            },
-            {
-              "candidate_id": "cfg_38ebde7536203595096a",
-              "columns": [
-                {
-                  "format": "item",
-                  "label": "奖励道具",
-                  "path": "ItemID"
-                },
-                {
-                  "format": "number",
-                  "label": "数量",
-                  "path": "Num"
-                }
-              ],
-              "disposition": "include",
-              "ignored_fields": [
-                {
-                  "path": "ConfID",
-                  "reason": "奖励组配置主键，仅用于关联索引"
-                }
-              ],
-              "row_path": "reward",
-              "source_columns": [
-                {
-                  "format": "number",
-                  "label": "名次",
-                  "path": "rank"
-                }
-              ],
-              "title": "排行奖励"
-            }
-          ],
-          "explanation": "适用于包含排行积分道具及名次奖励列表的榜单记录（本期铜雀夺袍）。",
-          "ignored_record_fields": [
-            {
-              "path": "ConfID",
-              "reason": "榜单配置主键，仅用于内部索引"
-            },
-            {
-              "path": "RankActivityType",
-              "reason": "客户端榜单类型枚举，输入未提供可核验的展示名称，不直接公开枚举编号"
-            }
-          ],
+          "explanation": "排行榜活动记录：以 RankActivityName 作为展示名，StartTimeStr/EndTimeStr 作为起止时间；本期记录无任务、无商品列表、无规则引用，Reward/QQReward 为排行奖励对象数组而非商品列表，ItemID 为排行积分道具而非商品列表。",
           "items": [],
-          "presentation": {
-            "role": "core",
-            "sections": [
-              {
-                "role": "mechanics",
-                "source": "config_sections",
-                "title": "榜单信息"
-              },
-              {
-                "role": "reward",
-                "source": "config_sections",
-                "title": "排行奖励"
-              },
-              {
-                "role": "reward",
-                "source": "config_sections",
-                "title": "QQ排行奖励"
-              }
-            ]
-          },
-          "record_sections": [
-            {
-              "columns": [
-                {
-                  "format": "text",
-                  "label": "积分名称",
-                  "path": "RankScoreName"
-                },
-                {
-                  "format": "text",
-                  "label": "展示结束时间",
-                  "path": "ShowEndTimeStr"
-                },
-                {
-                  "format": "number",
-                  "label": "刷新周期",
-                  "path": "RefreshPeriod"
-                },
-                {
-                  "format": "item",
-                  "label": "排行积分道具",
-                  "path": "ItemID"
-                },
-                {
-                  "format": "number",
-                  "label": "榜单人数上限",
-                  "path": "RankMaxNum"
-                }
-              ],
-              "title": "榜单信息"
-            }
-          ],
-          "relations": [],
+          "rules": {},
           "tasks": [],
           "when": [
             {
-              "op": "exists",
-              "path": "ItemID"
-            }
-          ]
-        },
-        {
-          "config_links": [
-            {
-              "candidate_id": "cfg_b9a0286307cbb8c66dc0",
-              "disposition": "exclude",
-              "reason": "本分支记录不含 ItemID 字段，无排行积分道具可解析。"
-            },
-            {
-              "candidate_id": "cfg_e5d2687df1c56e9eb046",
-              "disposition": "exclude",
-              "reason": "本分支记录不含 QQReward 字段，关联不适用。"
-            },
-            {
-              "candidate_id": "cfg_38ebde7536203595096a",
-              "disposition": "exclude",
-              "reason": "本分支记录不含 Reward 字段，关联不适用。"
-            }
-          ],
-          "explanation": "适用于不含排行积分道具和名次奖励列表的榜单记录（本期全民积分赛）。",
-          "ignored_record_fields": [
-            {
-              "path": "ConfID",
-              "reason": "榜单配置主键，仅用于内部索引"
-            },
-            {
-              "path": "RankActivityType",
-              "reason": "客户端榜单类型枚举，输入未提供可核验的展示名称，不直接公开枚举编号"
-            }
-          ],
-          "items": [],
-          "presentation": {
-            "role": "core",
-            "sections": [
-              {
-                "role": "mechanics",
-                "source": "config_sections",
-                "title": "榜单信息"
-              }
-            ]
-          },
-          "record_sections": [
-            {
-              "columns": [
-                {
-                  "format": "text",
-                  "label": "积分名称",
-                  "path": "RankScoreName"
-                },
-                {
-                  "format": "text",
-                  "label": "展示结束时间",
-                  "path": "ShowEndTimeStr"
-                },
-                {
-                  "format": "number",
-                  "label": "刷新周期",
-                  "path": "RefreshPeriod"
-                },
-                {
-                  "format": "number",
-                  "label": "榜单人数上限",
-                  "path": "RankMaxNum"
-                }
-              ],
-              "title": "榜单信息"
-            }
-          ],
-          "relations": [],
-          "tasks": [],
-          "when": [
-            {
-              "op": "not_exists",
-              "path": "ItemID"
+              "op": "nonempty",
+              "path": "RankActivityName"
             }
           ]
         }
       ],
       "evidence": [
-        {
-          "path": "RankScoreName",
-          "purpose": "积分名称"
-        },
         {
           "path": "RankActivityName",
           "purpose": "活动名"
@@ -1701,40 +1477,36 @@
           "purpose": "展示结束时间"
         },
         {
+          "path": "RankActivityType",
+          "purpose": "排行类型"
+        },
+        {
+          "path": "RankScoreName",
+          "purpose": "排行积分名"
+        },
+        {
+          "path": "RankMaxNum",
+          "purpose": "排行人数上限"
+        },
+        {
           "path": "RefreshPeriod",
           "purpose": "刷新周期"
         },
         {
           "path": "ItemID",
-          "purpose": "排行积分道具编号"
+          "purpose": "排行积分道具引用（非商品列表）"
         },
         {
-          "path": "RankMaxNum",
-          "purpose": "榜单人数上限"
+          "path": "Reward",
+          "purpose": "排行奖励对象数组（非商品列表）"
         },
         {
-          "path": "Reward[0].rank",
-          "purpose": "排行奖励名次"
-        },
-        {
-          "path": "Reward[0].rewardID",
-          "purpose": "排行奖励组编号"
-        },
-        {
-          "path": "QQReward[0].rank",
-          "purpose": "QQ排行奖励名次"
-        },
-        {
-          "path": "QQReward[0].rewardID",
-          "purpose": "QQ排行奖励组编号"
-        },
-        {
-          "path": "RankActivityType",
-          "purpose": "榜单类型编号（不展示）"
+          "path": "QQReward",
+          "purpose": "QQ 排行奖励对象数组（非商品列表）"
         },
         {
           "path": "ConfID",
-          "purpose": "配置主键"
+          "purpose": "记录编号（非规则编号）"
         }
       ],
       "schema_version": 1,
@@ -2099,6 +1871,6 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-24T19:33:36",
-  "version": "664fe9dca1f5"
+  "updated_at": "2026-12-25T13:42:04Z",
+  "version": "8b7fe749dd9b1f00e3cf8a1850e9b7cfd8b73cad"
 }
