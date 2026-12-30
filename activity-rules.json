@@ -254,6 +254,11 @@
                 "title": "翻牌消耗"
               },
               {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "活动提示"
+              },
+              {
                 "role": "reward",
                 "source": "config_sections",
                 "title": "抽奖次数奖励"
@@ -279,6 +284,16 @@
                 }
               ],
               "title": "翻牌消耗"
+            },
+            {
+              "columns": [
+                {
+                  "format": "text",
+                  "label": "活动提示",
+                  "path": "TitleTipsStr"
+                }
+              ],
+              "title": "活动提示"
             },
             {
               "columns": [
@@ -336,8 +351,9 @@
         }
       ],
       "client_binding": {
-        "client_sha256": "e62abfde6adfbc79770ff67153ff8a3ebb5f3801ce1015b6f7b04cab3b2dadfd",
-        "semantics_sha256": "db3ccf62ef014ebafb06976bd42bd00bd5168649a2dc404f303df05e1b3ecf23"
+        "client_sha256": "75dcc8a2286ad429de97881dd7be8f1b8e707c05cec1e62910ff869f6d47c955",
+        "proof_version": 2,
+        "semantics_sha256": "94b20423e4885a453f75469368b94efd395a4233e420494cf550045b193c0dbd"
       },
       "evidence": [
         {
@@ -355,6 +371,10 @@
         {
           "path": "FlopConsumeConf",
           "purpose": "翻牌消耗"
+        },
+        {
+          "path": "TitleTipsStr",
+          "purpose": "活动提示原文"
         },
         {
           "path": "CumulativeDrawReward",
@@ -1988,6 +2008,6 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-30T01:03:14Z",
-  "version": "708bc2ba09a4e639f5da14fd9d3d28e26a450282"
+  "updated_at": "2026-12-30T20:07:22Z",
+  "version": "3801655a14291ed170c0aa273063e226636cd53e"
 }
