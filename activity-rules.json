@@ -1431,7 +1431,8 @@
       "activity": {
         "end": {
           "paths": [
-            "EndTimeStr"
+            "EndTimeStr",
+            "AfterActivitySaveDay"
           ]
         },
         "name": {
@@ -1447,8 +1448,123 @@
       },
       "branches": [
         {
+          "config_links": [
+            {
+              "candidate_id": "cfg_b9a0286307cbb8c66dc0",
+              "disposition": "exclude",
+              "reason": "该关联仅将 ItemID 解析为排行积分道具名称与基础元数据，并非商品、兑换或奖励列表；该字段仅用于名称解析，不新增玩法，故排除整表展示。"
+            },
+            {
+              "candidate_id": "cfg_e5d2687df1c56e9eb046",
+              "columns": [
+                {
+                  "format": "reward",
+                  "label": "奖励内容",
+                  "path": "reward"
+                }
+              ],
+              "disposition": "include",
+              "ignored_fields": [
+                {
+                  "path": "ConfID",
+                  "reason": "内部奖励组编号，仅用于排行奖励引用定位。"
+                }
+              ],
+              "source_columns": [
+                {
+                  "format": "number",
+                  "label": "名次",
+                  "path": "rank"
+                }
+              ],
+              "title": "QQ排行奖励"
+            },
+            {
+              "candidate_id": "cfg_38ebde7536203595096a",
+              "columns": [
+                {
+                  "format": "reward",
+                  "label": "奖励内容",
+                  "path": "reward"
+                }
+              ],
+              "disposition": "include",
+              "ignored_fields": [
+                {
+                  "path": "ConfID",
+                  "reason": "内部奖励组编号，仅用于排行奖励引用定位。"
+                }
+              ],
+              "source_columns": [
+                {
+                  "format": "number",
+                  "label": "名次",
+                  "path": "rank"
+                }
+              ],
+              "title": "排行奖励"
+            }
+          ],
           "explanation": "排行榜活动记录：以 RankActivityName 作为展示名，StartTimeStr/EndTimeStr 作为起止时间；本期记录无任务、无商品列表、无规则引用，Reward/QQReward 为排行奖励对象数组而非商品列表，ItemID 为排行积分道具而非商品列表。",
+          "ignored_record_fields": [
+            {
+              "path": "ConfID",
+              "reason": "活动记录编号，仅用于配置定位。"
+            },
+            {
+              "path": "RankActivityType",
+              "reason": "排行榜类型内部枚举编号，官方配置未提供可直接展示的文本。"
+            }
+          ],
           "items": [],
+          "presentation": {
+            "role": "core",
+            "sections": [
+              {
+                "role": "mechanics",
+                "source": "config_sections",
+                "title": "排行信息"
+              },
+              {
+                "role": "reward",
+                "source": "config_sections",
+                "title": "QQ排行奖励"
+              },
+              {
+                "role": "reward",
+                "source": "config_sections",
+                "title": "排行奖励"
+              }
+            ]
+          },
+          "record_sections": [
+            {
+              "columns": [
+                {
+                  "format": "text",
+                  "label": "排行积分名",
+                  "path": "RankScoreName"
+                },
+                {
+                  "format": "text",
+                  "label": "展示结束时间",
+                  "path": "ShowEndTimeStr"
+                },
+                {
+                  "format": "number",
+                  "label": "刷新周期",
+                  "path": "RefreshPeriod"
+                },
+                {
+                  "format": "number",
+                  "label": "排行人数上限",
+                  "path": "RankMaxNum"
+                }
+              ],
+              "title": "排行信息"
+            }
+          ],
+          "relations": [],
           "rules": {},
           "tasks": [],
           "when": [
@@ -1510,6 +1626,7 @@
         }
       ],
       "schema_version": 1,
+      "semantic_claims": [],
       "source_file": "RankRewardConfig.json",
       "table": "RankActivityConf"
     },
@@ -1871,6 +1988,6 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-25T13:42:04Z",
-  "version": "8b7fe749dd9b1f00e3cf8a1850e9b7cfd8b73cad"
+  "updated_at": "2026-12-30T01:03:14Z",
+  "version": "708bc2ba09a4e639f5da14fd9d3d28e26a450282"
 }
